@@ -1,0 +1,11 @@
+{% extends "app.html" %}{% from "macros.html" import csrf_field %}{% block content %}<h1>CV & Profile</h1>
+<div class="grid main-side"><div><div class="card"><h2>Upload CV</h2><form method="post" action="/profile/cv" enctype="multipart/form-data">{{ csrf_field(csrf) }}<label>PDF, DOCX or TXT, up to 5 MB<input type="file" name="cv" accept=".pdf,.docx,.txt" required></label><button class="btn">Upload and analyse</button></form>{% if p.cv_filename %}<p class="small muted" style="margin:12px 0 0">Current file: {{ p.cv_filename }}</p>{% endif %}</div>
+<div class="card"><h2>Profile</h2><form method="post" action="/profile">{{ csrf_field(csrf) }}
+<label>Headline<input name="headline" value="{{ p.headline }}"></label>
+<div class="grid g2"><label>Phone<input name="phone" value="{{ p.phone }}"></label><label>Location<input name="location" value="{{ p.location }}" placeholder="Kathmandu, Nepal"></label><label>LinkedIn<input name="linkedin" value="{{ p.linkedin }}"></label><label>Website<input name="website" value="{{ p.website }}"></label></div>
+<label>Years of experience<input type="number" name="years" min="0" max="60" value="{{ p.years }}"></label>
+<label>Target roles (comma separated)<input name="titles" value="{{ p.titles|join(', ') }}"></label>
+<label>Skills (comma separated)<textarea name="skills" rows="3">{{ p.skills|join(', ') }}</textarea></label><button class="btn">Save profile</button></form></div></div>
+<div class="card"><h2>CV review</h2>{% if p.review %}<div class="row"><div class="score" data-score="{{ p.review.score }}">{{ p.review.score }}</div><b>CV score</b></div>
+{% for h,k in [("Strengths","strengths"),("Improve","improvements"),("Suggested roles","suggested_roles")] %}{% if p.review[k] %}<h3 style="margin-top:16px">{{ h }}</h3><ul>{% for x in p.review[k] %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}{% endfor %}{% else %}<p class="muted">Get a scored checklist of strengths and fixes.</p>{% endif %}
+<form method="post" action="/profile/review">{{ csrf_field(csrf) }}<button class="btn alt">Run review</button></form></div></div>{% endblock %}

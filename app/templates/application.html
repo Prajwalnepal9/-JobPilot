@@ -1,0 +1,9 @@
+{% extends "app.html" %}{% from "macros.html" import csrf_field, badge %}{% block content %}<p><a href="/applications">← Applications</a></p>
+<div class="row between"><div><h1 style="margin:0">{{ j.title }}</h1><div class="muted">{{ j.company }}</div></div>{{ badge(a.status) }}</div>
+<div class="card" style="margin-top:18px">{% if a.note %}<p class="muted">{{ a.note }}</p>{% endif %}
+<form method="post" action="/applications/{{ a.id }}">{{ csrf_field(csrf) }}<label>Subject<input name="subject" value="{{ a.subject }}" maxlength="300"></label><label>Cover letter (check every fact before sending)<textarea name="cover_letter" rows="18">{{ a.cover_letter }}</textarea></label>
+<label>Status<select name="status">{% for x in statuses if x!="sent" or a.sent_at %}<option value="{{ x }}" {{ 'selected' if a.status==x }}>{{ x|title }}</option>{% endfor %}</select></label>
+<div class="row"><button class="btn alt" name="action" value="save">Save</button>
+{% if j.apply_email and not a.sent_at %}<button class="btn" name="action" value="send" data-confirm="Send this application with your CV to {{ j.apply_email }}?">Send to {{ j.apply_email }}</button>{% elif j.url %}<a class="btn" href="{{ j.url }}" target="_blank" rel="noopener noreferrer">Open employer form ↗</a>{% endif %}</div></form>
+{% if not j.apply_email %}<p class="small muted" style="margin:12px 0 0">Use the browser extension to autofill the form, review it, submit, then set the status to Submitted.</p>{% endif %}</div>
+<form method="post" action="/applications/{{ a.id }}/delete">{{ csrf_field(csrf) }}<button class="btn danger sm" data-confirm="Delete this application?">Delete</button></form>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "app.html" %}{% from "macros.html" import jobrow %}{% block content %}
+<h1>Hello, {{ user.name.split()[0] }}</h1><p class="muted">Your job search at a glance.</p>
+<div class="grid g4">{% for label,v in stats %}<div class="card stat"><span class="muted small">{{ label }}</span><b>{{ v }}</b></div>{% endfor %}</div>
+<div class="grid main-side"><div class="card"><div class="row between"><h2>Top matches</h2><a href="/jobs">All matches →</a></div>
+{% for m in top %}{{ jobrow(m) }}{% else %}<p class="muted">No matches yet. <a href="/profile">Upload your CV</a>, then sync jobs from the Job Matches page.</p>{% endfor %}</div>
+<div><div class="card"><h2>Getting started</h2>{% for label,done,href in steps %}<div class="item"><span class="badge {{ 'ok' if done else 'warn' }}">{{ "Done" if done else "To do" }}</span><a href="{{ href }}">{{ label }}</a></div>{% endfor %}</div>
+<div class="card"><h2>30-day usage</h2>{% for label,u,l in quota %}<div class="row between small"><span>{{ label }}</span><span>{{ u }} / {{ l }}</span></div><div class="bar"><span data-w="{{ [100, (100*u/l)|round|int]|min }}"></span></div>{% endfor %}<a class="btn alt sm" href="/billing">Manage plan</a></div></div></div>{% endblock %}

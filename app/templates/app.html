@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "macros.html" import csrf_field, flashbox %}
+{% block body %}<div class="shell"><nav class="side"><a class="logo" href="/dashboard"><i>➤</i><span>{{ s.APP_NAME }}</span></a>
+{% for href,label in [("/dashboard","Dashboard"),("/profile","CV & Profile"),("/jobs","Job Matches"),("/applications","Applications"),("/automation","Automation"),("/billing","Billing"),("/settings","Settings")] %}<a class="nav {{ 'on' if request.url.path.startswith(href) }}" href="{{ href }}">{{ label }}</a>{% endfor %}
+{% if admin %}<a class="nav {{ 'on' if request.url.path == '/admin' }}" href="/admin">Admin</a>{% endif %}
+<div class="foot"><div class="small">{{ user.name }} · {{ PLANS[plan].name }}</div><form method="post" action="/logout">{{ csrf_field(csrf) }}<button class="btn sm">Log out</button></form></div></nav>
+<main class="content">{{ flashbox(flash) }}
+{% if not user.verified %}<div class="card row between"><span>Verify <b>{{ user.email }}</b> to unlock email applications.</span><div class="row">{% if s.ENV=="development" and not s.SMTP_HOST %}<form method="post" action="/verify/dev">{{ csrf_field(csrf) }}<button class="btn sm">Verify locally</button></form>{% endif %}<form method="post" action="/verify/resend">{{ csrf_field(csrf) }}<button class="btn alt sm">Resend link</button></form></div></div>{% endif %}
+{% block content %}{% endblock %}</main></div>{% endblock %}

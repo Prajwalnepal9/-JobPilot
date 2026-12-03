@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "macros.html" import csrf_field, flashbox %}{% block body %}<div class="auth"><div class="card">
+<a class="logo" href="/"><i>➤</i>{{ s.APP_NAME }}</a>
+<h1 style="margin-top:20px">{{ {"login":"Welcome back","signup":"Create your account","forgot":"Reset password","reset":"New password"}[mode] }}</h1>
+{{ flashbox(flash) }}{% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/{{ mode }}">{{ csrf_field(csrf) }}
+{% if mode=="signup" %}<label>Full name<input name="name" required maxlength="120" autocomplete="name"></label>{% endif %}
+{% if mode!="reset" %}<label>Email<input type="email" name="email" required autocomplete="email"></label>{% endif %}
+{% if mode in ["login","signup","reset"] %}<label>Password<input type="password" name="password" required {% if mode!="login" %}minlength="10" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}></label>{% endif %}
+{% if mode=="reset" %}<input type="hidden" name="token" value="{{ token }}">{% endif %}
+{% if mode=="signup" %}<label class="check"><input type="checkbox" name="terms" value="1" required>I accept the <a href="/legal/terms">terms</a> and <a href="/legal/privacy">privacy policy</a></label>{% endif %}
+<button class="btn lg">{{ {"login":"Log in","signup":"Create account","forgot":"Send reset link","reset":"Update password"}[mode] }}</button></form>
+<p class="small muted" style="margin:16px 0 0">{% if mode=="login" %}<a href="/forgot">Forgot password?</a> · <a href="/signup">Create an account</a>{% else %}<a href="/login">Back to log in</a>{% endif %}</p></div></div>{% endblock %}

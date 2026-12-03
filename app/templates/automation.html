@@ -1,0 +1,10 @@
+{% extends "app.html" %}{% from "macros.html" import csrf_field %}{% block content %}<h1>Automation</h1><p class="muted">The background worker finds strong matches and prepares applications within these limits.</p>
+{% if not lim.automation %}<div class="card row between"><span>Automation is part of Pro and Premium.</span><a class="btn sm" href="/billing">Upgrade</a></div>{% endif %}
+<form class="card" method="post" action="/automation">{{ csrf_field(csrf) }}
+<label class="check"><input type="checkbox" name="enabled" value="1" {{ 'checked' if r.enabled }}><b>Turn automation on</b></label>
+<div class="grid g2"><label>Minimum match score (40–100)<input type="number" name="min_score" min="40" max="100" value="{{ r.min_score }}"></label><label>Applications per day (max {{ lim.daily }})<input type="number" name="daily_limit" min="1" max="{{ lim.daily }}" value="{{ r.daily_limit }}"></label><label>Must include one of (comma separated)<input name="include_keywords" value="{{ r.include_keywords }}"></label><label>Never include (companies or words)<input name="exclude_keywords" value="{{ r.exclude_keywords }}"></label></div>
+<label class="check"><input type="checkbox" name="remote_only" value="1" {{ 'checked' if r.remote_only }}>Remote jobs only</label><hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<label class="check"><input type="checkbox" name="auto_send" value="1" {{ 'checked' if r.auto_send }}>Send automatically when a posting asks for applications by email</label>
+<label class="check"><input type="checkbox" name="consent" value="1" {{ 'checked' if r.auto_send }}>I authorise sending my CV and drafted letters from my mailbox without reviewing each one, and I am responsible for their accuracy.</label>
+<p class="small muted">Web forms are never auto-submitted. They wait as drafts for you to autofill and submit.</p>
+<div class="row"><button class="btn" name="action" value="save">Save rules</button><button class="btn alt" name="action" value="run">Save and run now</button>{% if r.last_run %}<span class="small muted">Last run {{ r.last_run.strftime("%d %b %H:%M") }} UTC</span>{% endif %}</div></form>{% endblock %}

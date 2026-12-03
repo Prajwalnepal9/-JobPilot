@@ -1,0 +1,8 @@
+.env
+*.db
+*.db-*
+__pycache__/
+.venv/
+.pytest_cache/
+uploads/
+.DS_Store
